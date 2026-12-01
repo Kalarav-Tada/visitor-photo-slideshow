@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryWall | Admin Dashboard</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+    <div id="loginSection" class="login-wrapper">
+        <form id="loginForm" class="login-card">
+            <div class="logo">✦ MEMORYWALL</div>
+            <h1>Admin Login</h1>
+            <p>Sign in to manage your photo wall.</p>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" required autocomplete="username">
+
+            <label for="password">Password</label>
+            <input type="password" id="password" required autocomplete="current-password">
+
+            <button type="submit" class="primary-btn">Sign In</button>
+
+            <p id="loginMessage" class="message" role="alert"></p>
+        </form>
+    </div>
+
+    <div id="dashboardSection" class="dashboard hidden">
+
+        <aside class="sidebar">
+            <div class="logo">✦ MEMORYWALL</div>
+
+            <nav>
+                <button class="nav-link active" data-section="overview">
+                    Overview
+                </button>
+
+                <button class="nav-link" data-section="photos">
+                    Photo Management
+                </button>
+
+                <button class="nav-link" data-section="visitors">
+                    Visitors
+                </button>
+            </nav>
+
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h1 id="pageTitle">Dashboard Overview</h1>
+                    <p>Welcome to your MemoryWall control center.</p>
+                </div>
+                <span class="admin-badge">Administrator</span>
+            </header>
+
+            <section id="overviewSection" class="content-section">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>Total Visitors</span>
+                        <strong id="totalVisitors">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Total Photos</span>
+                        <strong id="totalPhotos">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Active Photos</span>
+                        <strong id="activePhotos">0</strong>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Inactive Photos</span>
+                        <strong id="inactivePhotos">0</strong>
+                    </div>
+
+                </div>
+
+                <div class="panel">
+                    <h2>Recent Photographs</h2>
+                    <div id="recentPhotos" class="photo-grid"></div>
+                </div>
+
+            </section>
+
+            <section id="photosSection" class="content-section hidden">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Photo Management</h2>
+                            <p>Manage photographs displayed on the public slideshow.</p>
+                        </div>
+                        <button id="refreshPhotos" class="secondary-btn">
+                            Refresh
+                        </button>
+                    </div>
+
+                    <div id="allPhotos" class="photo-grid"></div>
+                </div>
+            </section>
+
+            <section id="visitorsSection" class="content-section hidden">
+                <div class="panel">
+                    <h2>Registered Visitors</h2>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Visitor ID</th>
+                                    <th>Photos</th>
+                                    <th>Registration Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="visitorsTable"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="js/admin.js"></script>
+
+</body>
+</html>
