@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MemoryWall | Live Slideshow</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #080b12;
+            color: white;
+            font-family: Arial, sans-serif;
+            width: 100%;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .slideshow {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #080b12;
+        }
+
+        #mainImage {
+            max-width: 100%;
+            max-height: 100%;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        #mainImage.visible {
+            opacity: 1;
+        }
+
+        .overlay {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 50px 60px 35px;
+            background: linear-gradient(
+                transparent,
+                rgba(0,0,0,0.8)
+            );
+            z-index: 2;
+        }
+
+        .brand {
+            color: #c0b5ff;
+            font-size: 12px;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .visitor-name {
+            font-size: clamp(22px, 4vw, 38px);
+            font-weight: 700;
+        }
+
+        .status {
+            margin-top: 10px;
+            color: #c2c5d0;
+            font-size: 14px;
+        }
+
+        .top-bar {
+            position: absolute;
+            top: 25px;
+            left: 30px;
+            right: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 3;
+        }
+
+        .logo {
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .live {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(0,0,0,0.55);
+            padding: 10px 15px;
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            background: #35db91;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #35db91;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px;
+            z-index: 1;
+        }
+
+        .empty-state h1 {
+            font-size: clamp(30px, 5vw, 55px);
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            color: #a2aabd;
+            font-size: 16px;
+        }
+
+        .counter {
+            margin-top: 12px;
+            color: #c0b5ff;
+            font-size: 13px;
+        }
+
+        .new-photo {
+            position: absolute;
+            top: 80px;
+            right: 30px;
+            z-index: 4;
+            background: rgba(66,214,164,0.9);
+            color: #07150f;
+            padding: 12px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: 0.3s;
+        }
+
+        .new-photo.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .controls {
+            position: absolute;
+            top: 80px;
+            left: 30px;
+            z-index: 4;
+            display: flex;
+            gap: 8px;
+            opacity: 0.3;
+            transition: 0.2s;
+        }
+
+        .controls:hover {
+            opacity: 1;
+        }
+
+        .controls button {
+            border: 1px solid #ffffff40;
+            background: #00000090;
+            color: white;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @media (max-width: 600px) {
+            .overlay {
+                padding: 35px 20px 25px;
+            }
+
+            .top-bar {
+                left: 15px;
+                right: 15px;
+            }
+
+            .controls {
+                left: 15px;
+            }
+        }
+        .hidden {
+    display: none !important;
+    }
+    </style>
+</head>
+
+<body>
+
+    <main class="slideshow">
+
+        <div class="top-bar">
+            <div class="logo">✦ MEMORYWALL</div>
+
+            <div class="live">
+                <span class="live-dot"></span>
+                LIVE SLIDESHOW
+            </div>
+        </div>
+
+        <div class="controls">
+            <button id="pauseBtn" type="button">Pause</button>
+            <button id="fullscreenBtn" type="button">Full Screen</button>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <h1>Memories are waiting...</h1>
+            <p>Be the first to share a photograph.</p>
+            <div class="counter">Waiting for visitors</div>
+        </div>
+
+        <img id="mainImage" src="" alt="Visitor slideshow photograph">
+
+        <div class="overlay hidden" id="photoOverlay">
+            <div class="brand">A MOMENT TO REMEMBER</div>
+            <div class="visitor-name" id="visitorName"></div>
+            <div class="status" id="photoStatus"></div>
+            <div class="counter" id="photoCounter"></div>
+        </div>
+
+        <div class="new-photo" id="newPhotoAlert">
+            New photo received!
+        </div>
+
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="js/slideshow.js"></script>
+
+</body>
+</html>
