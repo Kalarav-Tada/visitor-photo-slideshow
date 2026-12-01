@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share your memories with our live visitor photo slideshow.">
+    <title>MemoryWall | Share Your Moments</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="brand">
+            <span class="brand-icon">M</span>
+            <span>MemoryWall</span>
+        </a>
+        <span class="nav-label">A WALL OF MEMORIES</span>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="eyebrow">YOUR MOMENTS. OUR WALL.</span>
+            <h1>Every picture tells<br>a <span>beautiful story.</span></h1>
+            <p>Share your favourite moments and watch them become part of our live photo wall.</p>
+        </section>
+
+        <section class="upload-card">
+
+            <div class="tabs">
+                <button class="tab active" id="newTab" type="button">
+                    New Visitor
+                </button>
+                <button class="tab" id="returnTab" type="button">
+                    Returning Visitor
+                </button>
+            </div>
+
+            <div id="newVisitorSection">
+
+                <h2>Welcome aboard!</h2>
+                <p class="section-description">Let's get to know you first.</p>
+
+                <form id="registerForm">
+
+                    <label for="visitorName">Your full name</label>
+                    <input
+                        type="text"
+                        id="visitorName"
+                        placeholder="Enter your name"
+                        maxlength="100"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Continue →
+                    </button>
+
+                </form>
+            </div>
+
+            <div id="returnVisitorSection" class="hidden">
+
+                <h2>Welcome back!</h2>
+                <p class="section-description">
+                    Enter your Visitor ID to find your previous memories.
+                </p>
+
+                <form id="lookupForm">
+
+                    <label for="visitorCode">Your Visitor ID</label>
+                    <input
+                        type="text"
+                        id="visitorCode"
+                        placeholder="Example: A1B2C3D4E5F6"
+                        required
+                    >
+
+                    <button type="submit" class="primary-btn">
+                        Find my memories →
+                    </button>
+
+                </form>
+            </div>
+
+            <div id="visitorInfo" class="visitor-info hidden">
+                <div class="success-icon">✓</div>
+                <div>
+                    <strong id="welcomeName"></strong>
+                    <p>Your visitor ID: <strong id="displayVisitorCode"></strong></p>
+                </div>
+            </div>
+
+            <div id="visitorCodeBox" class="visitor-code-box hidden">
+                <p>Save your Visitor ID privately. Anyone with this ID may access your previous photo information.</p>
+                <div class="code-row">
+                    <strong id="generatedCode"></strong>
+                    <button type="button" id="copyCodeBtn">Copy ID</button>
+                </div>
+            </div>
+
+            <section id="previousSection" class="hidden previous-section">
+                <h3>Your previous memories</h3>
+                <div id="previousPhotos" class="photo-grid"></div>
+            </section>
+
+            <section id="uploadSection" class="hidden upload-section">
+
+                <div class="section-heading">
+                    <h3>Share your photographs</h3>
+                    <p>Choose the moments you want everyone to see.</p>
+                </div>
+
+                <label for="photoInput" class="drop-zone" id="dropZone">
+
+                    <div class="upload-icon">↑</div>
+                    <strong>Drop your photos here</strong>
+                    <span>or click to browse your device</span>
+                    <small>JPG, PNG or WebP · Maximum 8 MB each · Up to 10 photos</small>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="photoInput"
+                    accept="image/jpeg,image/png,image/webp"
+                    multiple
+                    hidden
+                >
+
+                <div id="previewContainer" class="hidden">
+                    <div class="preview-heading">
+                        <strong>Selected photos</strong>
+                        <button type="button" id="clearPhotos">Clear all</button>
+                    </div>
+                    <div id="previewGrid" class="photo-grid"></div>
+                </div>
+
+                <label class="consent-label">
+                    <input type="checkbox" id="consentCheckbox">
+                    <span>
+                        I confirm that I have the right to share these photos and
+                        consent to their display on the public slideshow.
+                    </span>
+                </label>
+
+                <button id="uploadBtn" class="primary-btn" type="button" disabled>
+                    Upload my memories →
+                </button>
+
+                <div id="uploadStatus" class="status-message" role="status"></div>
+
+            </section>
+
+        </section>
+
+        <div class="footer-note">
+            <span>✦</span> Making memories together, one picture at a time.
+        </div>
+
+    </main>
+
+    <script src="js/upload.js"></script>
+
+</body>
+</html>
